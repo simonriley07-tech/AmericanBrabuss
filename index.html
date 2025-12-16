@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The AmericanBrabus Brand</title>
+
+<style>
+:root{
+  --deep:#061a2d;
+  --ocean:#0a3d62;
+  --aqua:#38ada9;
+  --light:#f1f9ff;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,Helvetica,sans-serif}
+body{background:var(--light);color:#061a2d}
+
+/* NAVBAR */
+header{
+  position:fixed;top:0;width:100%;z-index:1000;
+  background:linear-gradient(90deg,var(--deep),var(--ocean));
+  box-shadow:0 4px 10px rgba(0,0,0,.25)
+}
+nav{
+  max-width:1200px;margin:auto;
+  display:flex;justify-content:space-between;align-items:center;
+  padding:16px 20px
+}
+.logo{font-weight:800;letter-spacing:2px;color:#fff}
+nav ul{list-style:none;display:flex;gap:25px}
+nav a{text-decoration:none;color:#dff6ff;font-weight:600;font-size:14px}
+
+/* HERO */
+.hero{
+  height:90vh;
+  margin-top:70px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  position:relative;
+  overflow:hidden;
+
+  /* Hero background */
+  background:
+    linear-gradient(120deg, rgba(0,40,60,.7), rgba(0,10,25,.85)),
+    url("https://images.unsplash.com/photo-1507525428034-b723cf961d3e")
+    center/cover no-repeat;
+}
+
+.hero-content{color:#fff;text-align:center}
+.hero-content h1{font-size:48px;letter-spacing:3px}
+.hero-content p{margin:15px 0 25px;font-size:18px}
+.ocean-text{
+  position: relative;
+  font-size: 100px;
+  font-weight: 900;
+  letter-spacing: 6px;
+  text-transform: uppercase;
+  text-align: center;
+  line-height: 1.1;
+
+  color: transparent;
+  z-index: 1;
+}
+
+/* REAL background inside text */
+.ocean-text::before{
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+
+  background:
+    linear-gradient(120deg, rgba(0,80,120,.6), rgba(0,20,60,.9)),
+    url("https://images.unsplash.com/photo-1507525428034-b723cf961d3e")
+    center/cover no-repeat;
+
+  background-size: 200% 200%;
+
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+
+  /* luxury glow */
+  filter:
+    drop-shadow(0 0 25px rgba(0,180,255,.45))
+    drop-shadow(0 0 55px rgba(0,120,200,.35));
+}
+
+
+/* Flowing wave motion */
+
+.btn{
+  padding:14px 36px;
+  background:var(--aqua);
+  color:#003344;
+  text-decoration:none;
+  font-size:14px;
+  letter-spacing:2px;
+  border-radius:30px;
+  transition:.3s
+}
+.btn:hover{background:#6ee7e0}
+
+/* SECTIONS */
+section{
+  max-width:1200px;margin:auto;
+  padding:90px 20px;
+  opacity:0;
+  transform:translateY(40px);
+  transition:1s ease
+}
+section.show{opacity:1;transform:translateY(0)}
+
+.section-title{
+  text-align:center;
+  font-size:32px;
+  letter-spacing:3px;
+  margin-bottom:50px;
+  color:var(--ocean)
+}
+
+/* GRID */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:30px
+}
+
+.card{
+  background:#fff;
+  border-radius:12px;
+  padding:12px;
+  text-align:center;
+  transition:.4s;
+  box-shadow:0 6px 20px rgba(0,0,0,.08)
+}
+.card:hover{
+  transform:translateY(-10px);
+  box-shadow:0 12px 30px rgba(56,173,169,.35)
+}
+
+.img-box{
+  overflow:hidden;
+  border-radius:10px;
+  position:relative
+}
+.card img{
+  width:100%;
+  transition:.6s
+}
+.card:hover img{transform:scale(1.12)}
+
+.overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(180deg,transparent,rgba(10,61,98,.7));
+  display:flex;align-items:flex-end;justify-content:center;
+  color:#fff;font-weight:600;
+  padding-bottom:12px;
+  opacity:0;transition:.4s
+}
+.card:hover .overlay{opacity:1}
+
+.card h3{margin:12px 0 6px;font-size:15px}
+.card span{font-weight:700;color:var(--ocean)}
+
+/* ABOUT */
+.about{
+  text-align:center;
+  max-width:850px;
+  margin:auto;
+  font-size:18px;
+  line-height:1.7
+}
+
+/* FOOTER */
+footer{
+  background:linear-gradient(90deg,var(--deep),var(--ocean));
+  color:#ccefff;
+  padding:40px 20px;
+  text-align:center
+}
+
+html{scroll-behavior:smooth}
+
+</style>
+</head>
+
+<body>
+
+<header>
+<nav>
+  <div class="logo">AMERICANBRABUS</div>
+  <ul>
+    <li><a href="#men">MEN</a></li>
+    <li><a href="#women">WOMEN</a></li>
+    <li><a href="#about">ABOUT</a></li>
+  </ul>
+</nav>
+</header>
+
+<div class="hero">
+  <div class="hero-content">
+    <h1 class="ocean-text" data-text="OCEAN-INSPIRED LUXURY">
+  OCEAN-INSPIRED LUXURY
+</h1>
+
+
+    <p>Modern American fashion with a coastal soul</p>
+    <a href="#men" class="btn">EXPLORE</a>
+  </div>
+</div>
+
+<!-- MEN -->
+<section id="men">
+  <h2 class="section-title">MEN ACCESSORIES</h2>
+  <div class="grid">
+  <!-- ALL 10 ITEMS -->
+  <div class="card"><div class="img-box"><img src="images/belt.jpg"><div class="overlay">VIEW</div></div><h3>Leather Belt</h3><span>$39</span></div>
+  <div class="card"><div class="img-box"><img src="images/watch.jpg"><div class="overlay">VIEW</div></div><h3>Classic Watch</h3><span>$129</span></div>
+  <div class="card"><div class="img-box"><img src="images/men wallet.jpg"><div class="overlay">VIEW</div></div><h3>Men Wallet</h3><span>$49</span></div>
+  <div class="card"><div class="img-box"><img src="images/men cap.jpg"><div class="overlay">VIEW</div></div><h3>Cap</h3><span>$29</span></div>
+  <div class="card"><div class="img-box"><img src="images/men sunglasses.webp"><div class="overlay">VIEW</div></div><h3>Sunglasses</h3><span>$59</span></div>
+  <div class="card"><div class="img-box"><img src="images/men sneakers.jpg"><div class="overlay">VIEW</div></div><h3>Sneakers</h3><span>$99</span></div>
+  <div class="card"><div class="img-box"><img src="images/backpack.jpg"><div class="overlay">VIEW</div></div><h3>Backpack</h3><span>$89</span></div>
+  <div class="card"><div class="img-box"><img src="images/men tie.jpg"><div class="overlay">VIEW</div></div><h3>Tie</h3><span>$25</span></div>
+  <div class="card"><div class="img-box"><img src="images/men bracelet.jpg"><div class="overlay">VIEW</div></div><h3>Bracelet</h3><span>$19</span></div>
+  <div class="card"><div class="img-box"><img src="images/men scarf.jpg"><div class="overlay">VIEW</div></div><h3>Scarf</h3><span>$35</span></div>
+</div>
+</section>
+
+<!-- WOMEN -->
+<section id="women">
+<h2 class="section-title">WOMEN ACCESSORIES</h2>
+<div class="grid">
+  <div class="card"><div class="img-box"><img src="images/women handbags.jpg"><div class="overlay">VIEW</div></div><h3>Handbag</h3><span>$149</span></div>
+  <div class="card"><div class="img-box"><img src="images/women watch.jpg"><div class="overlay">VIEW</div></div><h3>Watch</h3><span>$129</span></div>
+  <div class="card"><div class="img-box"><img src="images/women wallet.jpg"><div class="overlay">VIEW</div></div><h3>Wallet</h3><span>$59</span></div>
+  <div class="card"><div class="img-box"><img src="images/women sunglasses.jpg"><div class="overlay">VIEW</div></div><h3>Sunglasses</h3><span>$79</span></div>
+  <div class="card"><div class="img-box"><img src="images/women scarf.jpg"><div class="overlay">VIEW</div></div><h3>Scarf</h3><span>$45</span></div>
+  <div class="card"><div class="img-box"><img src="images/women belt.avif"><div class="overlay">VIEW</div></div><h3>Belt</h3><span>$35</span></div>
+  <div class="card"><div class="img-box"><img src="images/women bracelet.jpg"><div class="overlay">VIEW</div></div><h3>Bracelet</h3><span>$29</span></div>
+  <div class="card"><div class="img-box"><img src="images/women shoes.webp"><div class="overlay">VIEW</div></div><h3>Shoes</h3><span>$99</span></div>
+  <div class="card"><div class="img-box"><img src="images/women cap.jpg"><div class="overlay">VIEW</div></div><h3>Cap</h3><span>$25</span></div>
+  <div class="card"><div class="img-box"><img src="images/women necklace.jpg"><div class="overlay">VIEW</div></div><h3>Necklace</h3><span>$49</span></div>
+</div>
+</section>
+
+<section id="about">
+<h2 class="section-title">ABOUT US</h2>
+<p class="about">
+AmericanBrabus blends modern American fashion with ocean-inspired elegance.
+Crafted for those who value calm confidence and refined coastal luxury.
+</p>
+</section>
+
+<footer>
+<p>© 2025 AmericanBrabus — Oceanic Luxury Redefined</p>
+</footer>
+
+<script>
+const sections = document.querySelectorAll("section");
+const reveal = () => {
+  sections.forEach(sec=>{
+    if(sec.getBoundingClientRect().top < window.innerHeight - 120){
+      sec.classList.add("show");
+    }
+  });
+};
+window.addEventListener("scroll",reveal);
+reveal();
+</script>
+
+</body>
+</html>
